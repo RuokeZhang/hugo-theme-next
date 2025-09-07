@@ -67,7 +67,7 @@ NexT.utils = {
   registerToolButtons: function () {
     const buttons = document.querySelector('.tool-buttons');
     
-    const scrollbar_buttons = buttons.querySelectorAll('div:not(#toggle-theme)');
+    const scrollbar_buttons = buttons.querySelectorAll('div:not(#toggle-theme):not(#goto-gtranslate)');
     scrollbar_buttons.forEach(button => {
       let targetId = button.id;
       if (targetId != '') {
@@ -82,6 +82,28 @@ NexT.utils = {
       const cur_theme = document.documentElement.getAttribute('data-theme');
       window.theme.toggle(cur_theme === 'dark' ? 'light' : 'dark');
     });
+
+    const langButton = buttons.querySelector('div#goto-gtranslate');
+    if (langButton) {
+      langButton.addEventListener('click', () => {
+        const currentPath = window.location.pathname;
+        let targetUrl;
+        console.log("currentPath:", currentPath);
+        // 检测当前是否在中文页面
+        if (currentPath.startsWith('/zh-cn/')) {
+          // 从中文切换到英文
+          targetUrl = currentPath.replace('/zh-cn/', '/en/');
+        } else if (currentPath.startsWith('/en/')) {
+          // 从英文切换到中文
+          targetUrl = currentPath.replace('/en/', '/zh-cn/');
+        } else {
+          // 如果在根路径，默认切换到英文
+          targetUrl = '/en/';
+        }
+        
+        window.location.href = targetUrl;
+      });
+    }
   },
 
   slidScrollBarAnime: function (targetId, easing = 'linear', duration = 500) {
