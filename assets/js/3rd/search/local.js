@@ -168,7 +168,12 @@ class LocalSearch {
   fetchData() {
     const isXml = !this.path.endsWith('json');
     fetch(this.path)
-      .then(response => response.text())
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status);
+        }
+        return response.text();
+      })
       .then(res => {
         // Get the contents from search data
         this.isfetched = true;
@@ -185,6 +190,12 @@ class LocalSearch {
           return data;
         });
         // Remove loading animation
+        window.dispatchEvent(new Event('search:loaded'));
+      })
+      .catch(err => {
+        console.error('[LocalSearch] index load failed:', this.path, err);
+        this.isfetched = true;
+        this.datas = [];
         window.dispatchEvent(new Event('search:loaded'));
       });
   }

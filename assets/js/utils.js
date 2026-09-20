@@ -142,9 +142,12 @@ NexT.utils = {
   fmtSiteInfo: function () {
     const runtimeCount = document.getElementById('runTimes');
     if (runtimeCount) {
-      const publishDate = runtimeCount.getAttribute('data-publishDate');
-      const runTimes = this.diffDate(publishDate, 2);
-      runtimeCount.innerText = runTimes;
+      const publishDate = runtimeCount.getAttribute('data-publishdate')
+        || runtimeCount.dataset.publishdate;
+      if (publishDate) {
+        const runTimes = this.diffDate(publishDate, 2);
+        runtimeCount.innerText = runTimes;
+      }
     }
 
     const wordsCount = document.getElementById('wordsCount');
@@ -177,7 +180,10 @@ NexT.utils = {
 
     const lastPushDate = document.getElementById('last-push-date');
     if (lastPushDate) {
-      const pushDateVal = this.diffDate(lastPushDate.getAttribute('data-lastPushDate'), 1);
+      const pushDateVal = this.diffDate(
+        lastPushDate.getAttribute('data-lastpushdate') || lastPushDate.dataset.lastpushdate,
+        1
+      );
       lastPushDate.innerText = pushDateVal;
     }
   },
